@@ -1,7 +1,9 @@
 from asyncio.windows_events import NULL
 from src.Games.TestGame.Entitys.Projetil.Projectil import Projectil
+from src.Engine.Managers.InputManager import InputManager
 
 import pygame
+input = InputManager()
 
 from src.Engine.Core.MonoBehavior import MonoBehavior
 class PlayerShoot(MonoBehavior):
@@ -16,7 +18,8 @@ class PlayerShoot(MonoBehavior):
 
     def update(self):
         super().update()
-        self.shoot()
+        if input.mouse_pressed("Left"):
+            self.shoot()
 
     def shoot(self):
         self.check_near_enemy()
@@ -25,11 +28,10 @@ class PlayerShoot(MonoBehavior):
 
         if self.fire_time >= self.fire_rate:
             if self.nearEnemy:
-                projectil = Projectil("assets/Textures/Projectil.png", self.gameObject.pos, 30, 30)
+                projectil = Projectil(self.game,"assets/Textures/Projectil.png", self.gameObject.pos, 15, 15)
                 direction = self.Vector2(self.nearEnemy.pos - self.gameObject.pos).normalize()
                 projectil.set_direction(direction)
                 self.game.add_entity(projectil)
-                print("Atirando")
             self.fire_time = 0
 
     def check_near_enemy(self):

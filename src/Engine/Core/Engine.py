@@ -59,4 +59,3 @@ class Engine:
     def calculate_delta_time(self):
         self.context.time.calculate_deltaTime()
         self.deltaTime = self.context.time.deltaTime
-        if self.deltaTime > 0.05: self.deltaTime = 0.05
